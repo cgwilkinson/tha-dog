@@ -1,0 +1,131 @@
+================================================================================
+HOTDOG CLASSIFIER - QUICK COMMAND REFERENCE
+================================================================================
+
+STEP 1: ACTIVATE VIRTUAL ENVIRONMENT
+================================================================================
+cd /Users/caseywilkinson/Development/dev-time/mnist
+source venv/bin/activate
+
+
+STEP 2: TRAIN THE MODEL (with data augmentation)
+================================================================================
+python train.py
+
+⏱️  Expected time: ~10-20 minutes (CPU), ~3-5 minutes (GPU)
+📊 This will train for 20 epochs with data augmentation
+💾 Saves model to: hotdog_model.pt
+
+
+STEP 3: RUN PREDICTIONS (visualize results)
+================================================================================
+python predict.py
+
+🖼️  Creates: hotdog_predictions.png
+📁 Shows 10 test images with predictions vs actual labels
+✅ Green = correct prediction
+❌ Red = incorrect prediction
+
+
+STEP 4: VIEW RESULTS
+================================================================================
+open hotdog_predictions.png
+
+(Or use your preferred image viewer)
+
+
+================================================================================
+FULL WORKFLOW (copy/paste these commands)
+================================================================================
+
+cd /Users/caseywilkinson/Development/dev-time/mnist
+source venv/bin/activate
+python train.py
+python predict.py
+open hotdog_predictions.png
+
+
+================================================================================
+OPTIONAL: COMPARE BEFORE/AFTER AUGMENTATION
+================================================================================
+
+If you want to see the improvement from augmentation:
+
+1. Train WITHOUT augmentation (for comparison):
+   # Temporarily reduce epochs to 10 in train.py
+   # Comment out augmentation transforms
+   python train.py
+   mv hotdog_model.pt hotdog_model_no_aug.pt
+   python predict.py
+   mv hotdog_predictions.png predictions_no_aug.png
+
+2. Train WITH augmentation:
+   # Restore epochs to 20 and augmentation
+   python train.py
+   python predict.py
+
+3. Compare:
+   open predictions_no_aug.png hotdog_predictions.png
+
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Problem: "command not found: python"
+Solution: Try "python3" instead of "python"
+
+Problem: "No module named 'torch'"
+Solution: Make sure virtual environment is activated
+          source venv/bin/activate
+
+Problem: Training is very slow
+Solution: This is normal on CPU. Expected ~1 minute per epoch.
+          To speed up, use a GPU or reduce epochs in train.py
+
+Problem: "hotdog_model.pt not found" when running predict.py
+Solution: Run train.py first to create the model file
+
+
+================================================================================
+MONITORING TRAINING PROGRESS
+================================================================================
+
+Watch for these metrics during training:
+
+✅ GOOD (Not overfitting):
+   Epoch 1:  Train Loss: 0.75  | Val Loss: 0.71  | Val Acc: 48%
+   Epoch 10: Train Loss: 0.38  | Val Loss: 0.42  | Val Acc: 78%
+   Epoch 20: Train Loss: 0.25  | Val Loss: 0.34  | Val Acc: 85%
+   
+   👆 Both losses decreasing = model learning well
+
+⚠️  BAD (Overfitting):
+   Epoch 1:  Train Loss: 0.68  | Val Loss: 0.70  | Val Acc: 50%
+   Epoch 10: Train Loss: 0.40  | Val Loss: 1.27  | Val Acc: 34%
+   
+   👆 Val loss increasing = overfitting
+
+
+================================================================================
+FILES CREATED
+================================================================================
+
+After training:
+  hotdog_model.pt          - Trained model weights (~179 MB)
+
+After prediction:
+  hotdog_predictions.png   - Visualization of predictions (~1 MB)
+
+
+================================================================================
+QUICK TEST (verify everything is set up correctly)
+================================================================================
+
+python -c "import torch; print(f'PyTorch: {torch.__version__}')"
+python -c "from train import *; print('Training script OK')"
+python -c "from model import *; print('Model OK')"
+python -c "from predict import *; print('Prediction script OK')"
+
+
+================================================================================

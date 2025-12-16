@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# PyTorch models
+*.pt
+*.pth
+
+# Data
+data/
+
+# Visualizations (can be regenerated)
+visualizations/
+layer_inspection/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Predictions
+*.png
