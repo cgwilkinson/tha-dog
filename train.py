@@ -237,11 +237,10 @@ def main():
 
     test_batch_size = 100    # Batch size for testing (can be larger since we don't compute gradients)
 
-    epochs = 30              # How many times to go through the entire training dataset
-                             # Reduced to 30 since simpler model learns faster
+    epochs = 15              # Transfer learning needs fewer epochs (converges faster)
+                             # Pre-trained model already knows features
 
-    learning_rate = 0.001    # How big of steps to take when updating weights
-                             # Back to 0.001 - simpler model can handle larger steps
+    learning_rate = 0.001    # Good learning rate for fine-tuning final layer
 
     # === DEVICE SETUP ===
     # Check if CUDA (NVIDIA GPU) is available
@@ -362,10 +361,9 @@ def main():
     # Train for the specified number of epochs
     for epoch in range(1, epochs + 1):
         # Train for one epoch (one pass through all training data)
-        # Set visualize=True to save conv layer activations during training
-        # viz_interval controls how often to save (every N batches)
+        # Visualization disabled for transfer learning (different architecture)
         train(model, device, train_loader, optimizer, epoch,
-              visualize=True, viz_interval=500)
+              visualize=False, viz_interval=500)
 
         # Evaluate on test data to see how well we're doing
         test(model, device, test_loader)
